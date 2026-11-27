@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Karimunjawa | Wisata Bahari</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #183b4e;
+    background: #f5fbfc;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(0,45,65,.94);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #48d6d2;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #48d6d2;
+}
+
+/* BERANDA */
+
+.hero {
+    height: 100vh;
+    background:
+    linear-gradient(rgba(0,35,55,.35),rgba(0,35,55,.65)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Pulau_kecil_nan_indah_TN_Karimunjawa.jpg?width=1800");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px,7vw,75px);
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #55e4dc;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #05aeb0;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #007b83;
+    transform: translateY(-3px);
+}
+
+/* SECTION */
+
+section {
+    padding: 85px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: #07546b;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #71858e;
+}
+
+/* TENTANG */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #07546b;
+}
+
+.about p {
+    line-height: 1.9;
+    color: #526c78;
+    margin-bottom: 15px;
+}
+
+/* DESTINASI */
+
+.destinations {
+    background: #eaf7f8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    color: #08748a;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.card-content p {
+    color: #637984;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.category {
+    display: inline-block;
+    background: #d8f5f1;
+    color: #07817e;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* AKTIVITAS */
+
+.activities {
+    background: white;
+}
+
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.activity {
+    background: #eaf7f8;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 15px;
+}
+
+.emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.activity h3 {
+    margin-bottom: 12px;
+    color: #08748a;
+}
+
+.activity p {
+    line-height: 1.7;
+    color: #637984;
+}
+
+/* GALERI */
+
+.gallery {
+    background: #eaf7f8;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* TIPS */
+
+.tips {
+    background: white;
+}
+
+.tips ul {
+    max-width: 800px;
+    margin: auto;
+    line-height: 2.2;
+    color: #526c78;
+}
+
+/* KONTAK */
+
+.contact {
+    text-align: center;
+    background: linear-gradient(120deg,#07546b,#05aeb0);
+    color: white;
+}
+
+.contact h2 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.contact p {
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.contact .btn {
+    background: white;
+    color: #057b83;
+}
+
+footer {
+    background: #002d41;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 12px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .cards, .activity-list {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .cards, .activity-list, .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGASI -->
+
+<header>
+    <div class="logo">EXPLORE <span>KARIMUNJAWA</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">Tentang</a>
+        <a href="#wisata">Wisata</a>
+        <a href="#aktivitas">Aktivitas</a>
+        <a href="#galeri">Galeri</a>
+    </nav>
+</header>
+
+<!-- BERANDA -->
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Explore <span>Karimunjawa</span></h1>
+        <p>Surga Tropis Tersembunyi di Utara Jawa</p>
+        <a href="#wisata" class="btn">Jelajahi Wisata</a>
+    </div>
+</div>
+
+<!-- TENTANG -->
+
+<section id="about">
+    <div class="about">
+
+        <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Pantai_tanjung_gelam_Taman_Nasional_Karimunjawa.jpg?width=1000"
+        alt="Pantai Tanjung Gelam Karimunjawa">
+
+        <div>
+            <h2>Keindahan Karimunjawa</h2>
+
+            <p>
+            Karimunjawa merupakan kepulauan wisata yang terletak
+            di Kabupaten Jepara, Jawa Tengah. Tempat ini terkenal
+            dengan pantai berpasir putih, air laut yang jernih,
+            serta keindahan terumbu karang.
+            </p>
+
+            <p>
+            Karimunjawa menawarkan berbagai pengalaman wisata,
+            mulai dari snorkeling, diving, menjelajahi pulau,
+            menikmati sunset hingga wisata alam.
+            </p>
+
+            <p>
+            Jadikan Karimunjawa sebagai destinasi liburan
+            yang penuh petualangan dan kenangan.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- DESTINASI WISATA -->
+
+<section class="destinations" id="wisata">
+
+    <div class="section-title">
+        <h2>Destinasi Wisata</h2>
+        <p>Temukan tempat-tempat indah di Karimunjawa</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pantai_tanjung_gelam_Taman_Nasional_Karimunjawa.jpg?width=1000" alt="Pantai Tanjung Gelam">
+            <div class="card-content">
+                <span class="category">Pantai</span>
+                <h3>Pantai Tanjung Gelam</h3>
+                <p>Pantai terkenal dengan pasir putih, pohon kelapa dan pemandangan sunset yang menakjubkan.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Legon_Lele_Beach_Karimun_Jawa_1.JPG?width=1000" alt="Pantai Legon Lele">
+            <div class="card-content">
+                <span class="category">Pantai</span>
+                <h3>Pantai Legon Lele</h3>
+                <p>Pantai dengan suasana alami yang cocok untuk menikmati ketenangan dan keindahan laut.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ujung_Gelam_Beach_Karimun_Jawa_3.JPG?width=1000" alt="Pantai Ujung Gelam">
+            <div class="card-content">
+                <span class="category">Pantai</span>
+                <h3>Pantai Ujung Gelam</h3>
+                <p>Menikmati panorama pantai, pasir putih dan pemandangan matahari terbenam.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/10._Menjangan_Kecil_Island.jpg?width=1000" alt="Pulau Menjangan Kecil">
+            <div class="card-content">
+                <span class="category">Snorkeling</span>
+                <h3>Pulau Menjangan Kecil</h3>
+                <p>Destinasi snorkeling dengan pemandangan bawah laut dan ikan-ikan tropis.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cemara_Kecil_Island_Karimun_Jawa.JPG?width=1000" alt="Pulau Cemara Kecil">
+            <div class="card-content">
+                <span class="category">Pulau</span>
+                <h3>Pulau Cemara Kecil</h3>
+                <p>Pulau kecil dengan pasir putih dan suasana tropis untuk bersantai dan berfoto.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jernihnya_air_di_Pulau_Cilik_di_Kawasan_Taman_Nasional_Karimunjawa.jpg?width=1000" alt="Pulau Cilik">
+            <div class="card-content">
+                <span class="category">Snorkeling</span>
+                <h3>Pulau Cilik</h3>
+                <p>Menawarkan keindahan air laut yang jernih dan pemandangan pulau yang eksotis.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Penangkaran_Hiu_di_Pulau_Menjangan_Kecil_Karimunjawa.jpg?width=1000" alt="Penangkaran Hiu Karimunjawa">
+            <div class="card-content">
+                <span class="category">Wisata Unik</span>
+                <h3>Kolam Penangkaran Hiu</h3>
+                <p>Melihat hiu dari dekat di kawasan wisata Menjangan Besar. Ikuti aturan keselamatan dan arahan petugas.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_forest_Karimun_Jawa.JPG?width=1000" alt="Hutan Mangrove">
+            <div class="card-content">
+                <span class="category">Wisata Alam</span>
+                <h3>Hutan Mangrove</h3>
+                <p>Menikmati perjalanan di jembatan kayu sambil melihat ekosistem hutan mangrove.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pesona_Karimunjawa_dari_Atas_Bukit.jpg?width=1000" alt="Pemandangan Karimunjawa dari bukit">
+            <div class="card-content">
+                <span class="category">Wisata Alam</span>
+                <h3>Bukit Love</h3>
+                <p>Menikmati pemandangan Karimunjawa dari ketinggian dan mengambil foto indah.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- AKTIVITAS -->
+
+<section class="activities" id="aktivitas">
+
+    <div class="section-title">
+        <h2>Aktivitas Wisata</h2>
+        <p>Banyak pengalaman menarik yang bisa kamu nikmati</p>
+    </div>
+
+    <div class="activity-list">
+
+        <div class="activity">
+            <div class="emoji">🤿</div>
+            <h3>Snorkeling</h3>
+            <p>Melihat keindahan terumbu karang dan ikan tropis di bawah laut.</p>
+        </div>
+
+        <div class="activity">
+            <div class="emoji">🏊</div>
+            <h3>Swimming</h3>
+            <p>Berenang dan menikmati kesegaran air laut di pantai.</p>
+        </div>
+
+        <div class="activity">
+            <div class="emoji">🦈</div>
+            <h3>Wisata Hiu</h3>
+            <p>Mengenal hiu dari dekat di tempat penangkaran dengan memperhatikan keselamatan.</p>
+        </div>
+
+        <div class="activity">
+            <div class="emoji">🚤</div>
+            <h3>Island Hopping</h3>
+            <p>Menjelajahi pulau-pulau kecil menggunakan perahu wisata.</p>
+        </div>
+
+        <div class="activity">
+            <div class="emoji">📸</div>
+            <h3>Photography</h3>
+            <p>Mengabadikan pemandangan laut, pantai dan keindahan alam.</p>
+        </div>
+
+        <div class="activity">
+            <div class="emoji">🌅</div>
+            <h3>Sunset</h3>
+            <p>Menikmati matahari terbenam dengan pemandangan laut yang indah.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALERI -->
+
+<section class="gallery" id="galeri">
+
+    <div class="section-title">
+        <h2>Galeri Karimunjawa</h2>
+        <p>Keindahan alam yang membuat siapa saja ingin berkunjung</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pantai_tanjung_gelam_Taman_Nasional_Karimunjawa.jpg?width=1000" alt="Tanjung Gelam">
+
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/10._Menjangan_Kecil_Island.jpg?width=1000" alt="Menjangan Kecil">
+
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cemara_Kecil_Island_Karimun_Jawa.JPG?width=1000" alt="Cemara Kecil">
+
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Penangkaran_Hiu_di_Pulau_Menjangan_Kecil_Karimunjawa.jpg?width=1000" alt="Penangkaran Hiu">
+
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove_forest_Karimun_Jawa.JPG?width=1000" alt="Hutan Mangrove">
+
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pesona_Karimunjawa_dari_Atas_Bukit.jpg?width=1000" alt="Pemandangan Karimunjawa">
+    </div>
+
+</section>
+
+<!-- TIPS -->
+
+<section class="tips">
+
+    <div class="section-title">
+        <h2>Tips Berwisata</h2>
+        <p>Persiapkan liburanmu agar lebih menyenangkan</p>
+    </div>
+
+    <ul>
+        <li>Bawalah pakaian ganti dan perlengkapan berenang.</li>
+        <li>Gunakan sunscreen untuk melindungi kulit.</li>
+        <li>Gunakan pelampung saat melakukan snorkeling.</li>
+        <li>Jangan menyentuh atau menginjak terumbu karang.</li>
+        <li>Bawalah uang tunai secukupnya.</li>
+        <li>Perhatikan cuaca dan kondisi ombak sebelum berangkat.</li>
+        <li>Ikuti arahan pemandu wisata selama kegiatan laut.</li>
+    </ul>
+
+</section>
+
+<!-- PENUTUP -->
+
+<section class="contact">
+
+    <h2>Jelajahi Surga Karimunjawa!</h2>
+
+    <p>
+    Nikmati keindahan pantai, pulau dan bawah laut Karimunjawa.
+    <br>
+    Jadikan perjalananmu sebagai pengalaman yang tidak terlupakan.
+    </p>
+
+    <a href="#wisata" class="btn">Mulai Berpetualang</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>EXPLORE KARIMUNJAWA</h3>
+    <p>Pesona Wisata Bahari Indonesia</p>
+    <p>© 2026 Explore Karimunjawa | Website Wisata</p>
+</footer>
+
+</body>
+</html>
